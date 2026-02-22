@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Secular+One&display=swap");
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #000;
+}
+
+/* ===== CLOCK BOX ===== */
+#clock-box {
+  position: relative;
+  padding: 40px 60px;
+  border: 5px solid #ff4fd8;
+  border-radius: 50px;
+  text-align: center;
+
+  box-shadow: 0 0 40px rgba(255, 79, 216, 0.5);
+  transition: all 0.35s ease;
+}
+
+/* Hover hiệu ứng nâng + glow */
+#clock-box:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow:
+    0 0 20px #ff4fd8,
+    0 0 40px #ff4fd8,
+    0 0 80px #ff4fd8,
+    0 0 120px rgba(255, 79, 216, 0.6);
+}
+
+/* ánh sáng lan mềm */
+#clock-box::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ff4fd8, transparent, #ff4fd8);
+  filter: blur(18px);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+#clock-box:hover::before {
+  opacity: 0.4;
+}
+
+/* ===== CLOCK TEXT ===== */
+#clock {
+  font-family: "Secular One", sans-serif;
+  font-size: 36px;
+  margin-bottom: 15px;
+
+  background: linear-gradient(#ff7be5, #ff4fd8, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== GREETING TEXT ===== */
+#greeting {
+  font-size: 18px;
+  color: #ff7be5;
+  font-family: "JetBrains Mono", monospace;
+  opacity: 0.9;
+}
